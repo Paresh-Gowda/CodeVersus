@@ -14,30 +14,11 @@ CodeVersus demonstrates practical frontend development concepts, including React
 ```
 CodeVersus/
 │
-├── public/
-│
 ├── src/
 │   ├── App.jsx
 │   ├── main.jsx
-│   ├── styles.css
-│   │
-│   ├── components/
-│   │   ├── Dashboard.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── Matchmaking.jsx
-│   │   ├── BattleArena.jsx
-│   │   ├── CodeEditor.jsx
-│   │   ├── Leaderboard.jsx
-│   │   ├── MatchHistory.jsx
-│   │   └── Profile.jsx
-│   │
-│   ├── data/
-│   │   └── problems.js
-│   │
-│   └── assets/
-│
-├── backend/
-│
+│   └── styles.css
+│ 
 ├── index.html
 ├── package.json
 ├── package-lock.json
