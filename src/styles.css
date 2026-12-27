@@ -2289,18 +2289,39 @@ svg {
 .main-area {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100dvh;
+  min-width: 0;
 }
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
 
 .footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
   margin-top: auto;
   padding: 20px 32px;
   gap: 16px;
   font-size: 12px;
+  line-height: 1.6;
   border-top: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.footer-left,
+.footer-right {
+  display: block;
+  visibility: visible;
+  opacity: 1;
 }
 
 .footer-left strong {
@@ -2309,17 +2330,31 @@ svg {
 
 .footer-right {
   text-align: right;
+  white-space: normal;
 }
+
+/* MOBILE FOOTER */
 
 @media (max-width: 600px) {
   .footer {
+    display: flex;
     flex-direction: column;
-    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 6px;
+    height: auto;
     padding: 20px 16px;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
     text-align: center;
   }
 
+  .footer-left,
   .footer-right {
+    display: block;
+    width: 100%;
     text-align: center;
+    visibility: visible;
+    opacity: 1;
   }
 }
