@@ -2286,3 +2286,40 @@ svg {
     scroll-behavior: auto !important;
   }
 }
+.main-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 20px 32px;
+  gap: 16px;
+  font-size: 12px;
+  border-top: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.footer-left strong {
+  font-weight: 600;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .footer-right {
+    text-align: center;
+  }
+}

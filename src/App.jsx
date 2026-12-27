@@ -1,10 +1,30 @@
 import React, { useEffect, useRef, useState } from "react";
 import Editor from "@monaco-editor/react";
 import {
-  Activity, ArrowRight, ArrowUpRight, Bell, BookOpen, Braces,
-  Check, Clock3, Code2, Flame, Gauge, History, Home, Menu,
-  Play, Search, Settings, ShieldCheck, Swords, Trophy, Users,
-  X, Zap, RotateCcw
+  Activity,
+  ArrowRight,
+  ArrowUpRight,
+  Bell,
+  BookOpen,
+  Braces,
+  Check,
+  Clock3,
+  Code2,
+  Flame,
+  Gauge,
+  History,
+  Home,
+  Menu,
+  Play,
+  Search,
+  Settings,
+  ShieldCheck,
+  Swords,
+  Trophy,
+  Users,
+  X,
+  Zap,
+  RotateCcw,
 } from "lucide-react";
 
 /* ==========================================
@@ -20,21 +40,24 @@ const problems = [
     topic: "Arrays · Hash Map",
     difficulty: "Easy",
     points: 100,
-    description: "Given an array of integers nums and an integer target, return the indices of the two numbers such that they add up to target. You may assume that each input has exactly one solution, and you may not use the same element twice.",
+    description:
+      "Given an array of integers nums and an integer target, return the indices of the two numbers such that they add up to target. You may assume that each input has exactly one solution, and you may not use the same element twice.",
     examples: [
       ["nums = [2, 7, 11, 15], target = 9", "[0, 1]"],
-      ["nums = [3, 2, 4], target = 6", "[1, 2]"]
+      ["nums = [3, 2, 4], target = 6", "[1, 2]"],
     ],
     constraints: [
       "2 <= nums.length <= 10^4",
       "-10^9 <= nums[i] <= 10^9",
-      "Exactly one valid answer exists."
+      "Exactly one valid answer exists.",
     ],
     starter: {
-      javascript: "function twoSum(nums, target) {\n  // Write your solution here\n}",
-      python: "def two_sum(nums, target):\n    # Write your solution here\n    pass",
-      cpp: "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> twoSum(vector<int>& nums, int target) {\n    // Write your solution here\n}"
-    }
+      javascript:
+        "function twoSum(nums, target) {\n  // Write your solution here\n}",
+      python:
+        "def two_sum(nums, target):\n    # Write your solution here\n    pass",
+      cpp: "#include <bits/stdc++.h>\nusing namespace std;\n\nvector<int> twoSum(vector<int>& nums, int target) {\n    // Write your solution here\n}",
+    },
   },
   {
     id: "CV-208",
@@ -42,20 +65,23 @@ const problems = [
     topic: "Strings · Sliding Window",
     difficulty: "Medium",
     points: 200,
-    description: "Given a string s, find the length of the longest substring without repeating characters. Return the maximum possible length.",
+    description:
+      "Given a string s, find the length of the longest substring without repeating characters. Return the maximum possible length.",
     examples: [
       ['s = "abcabcbb"', "3"],
-      ['s = "bbbbb"', "1"]
+      ['s = "bbbbb"', "1"],
     ],
     constraints: [
       "0 <= s.length <= 5 * 10^4",
-      "The string contains English letters, digits, symbols and spaces."
+      "The string contains English letters, digits, symbols and spaces.",
     ],
     starter: {
-      javascript: "function lengthOfLongestSubstring(s) {\n  // Write your solution here\n}",
-      python: "def length_of_longest_substring(s):\n    # Write your solution here\n    pass",
-      cpp: "#include <bits/stdc++.h>\nusing namespace std;\n\nint lengthOfLongestSubstring(string s) {\n    // Write your solution here\n}"
-    }
+      javascript:
+        "function lengthOfLongestSubstring(s) {\n  // Write your solution here\n}",
+      python:
+        "def length_of_longest_substring(s):\n    # Write your solution here\n    pass",
+      cpp: "#include <bits/stdc++.h>\nusing namespace std;\n\nint lengthOfLongestSubstring(string s) {\n    // Write your solution here\n}",
+    },
   },
   {
     id: "CV-312",
@@ -63,32 +89,56 @@ const problems = [
     topic: "Dynamic Programming",
     difficulty: "Hard",
     points: 350,
-    description: "Given a weighted grid, find the minimum cost path from the top-left cell to the bottom-right cell. You may only move right or down.",
-    examples: [
-      ["grid = [[1,3,1],[1,5,1],[4,2,1]]", "7"]
-    ],
+    description:
+      "Given a weighted grid, find the minimum cost path from the top-left cell to the bottom-right cell. You may only move right or down.",
+    examples: [["grid = [[1,3,1],[1,5,1],[4,2,1]]", "7"]],
     constraints: [
       "1 <= rows, columns <= 200",
       "0 <= grid[i][j] <= 10^4",
-      "Only right and down movements are permitted."
+      "Only right and down movements are permitted.",
     ],
     starter: {
-      javascript: "function minPathCost(grid) {\n  // Write your solution here\n}",
-      python: "def min_path_cost(grid):\n    # Write your solution here\n    pass",
-      cpp: "#include <bits/stdc++.h>\nusing namespace std;\n\nint minPathCost(vector<vector<int>>& grid) {\n    // Write your solution here\n}"
-    }
-  }
+      javascript:
+        "function minPathCost(grid) {\n  // Write your solution here\n}",
+      python:
+        "def min_path_cost(grid):\n    # Write your solution here\n    pass",
+      cpp: "#include <bits/stdc++.h>\nusing namespace std;\n\nint minPathCost(vector<vector<int>>& grid) {\n    // Write your solution here\n}",
+    },
+  },
 ];
 
 const initialLeaderboard = [
-  { name: "Player Alpha", handle: "@alpha", rating: 1842, wins: 42, initials: "PA" },
-  { name: "Player Beta", handle: "@beta", rating: 1796, wins: 38, initials: "PB" },
-  { name: "Player Gamma", handle: "@gamma", rating: 1734, wins: 35, initials: "PG" },
-  { name: "Player Delta", handle: "@delta", rating: 1698, wins: 31, initials: "PD" }
+  {
+    name: "Player Alpha",
+    handle: "@alpha",
+    rating: 1842,
+    wins: 42,
+    initials: "PA",
+  },
+  {
+    name: "Player Beta",
+    handle: "@beta",
+    rating: 1796,
+    wins: 38,
+    initials: "PB",
+  },
+  {
+    name: "Player Gamma",
+    handle: "@gamma",
+    rating: 1734,
+    wins: 35,
+    initials: "PG",
+  },
+  {
+    name: "Player Delta",
+    handle: "@delta",
+    rating: 1698,
+    wins: 31,
+    initials: "PD",
+  },
 ];
 
-const starter = (problem, language) =>
-  problem.starter[language] || "";
+const starter = (problem, language) => problem.starter[language] || "";
 
 function load(key, fallback) {
   try {
@@ -120,7 +170,9 @@ function App() {
   const [opponentStatus, setOpponentStatus] = useState("Waiting");
   const [playerStatus, setPlayerStatus] = useState("Not submitted");
 
-  const [output, setOutput] = useState("Your execution output will appear here.");
+  const [output, setOutput] = useState(
+    "Your execution output will appear here.",
+  );
   const [submissions, setSubmissions] = useState([]);
   const [result, setResult] = useState(null);
 
@@ -186,43 +238,49 @@ function App() {
     setOpponentStatus("Finished");
 
     if (matchResult === "WIN") {
-      setWins(v => v + 1);
-      setRating(v => v + 20);
+      setWins((v) => v + 1);
+      setRating((v) => v + 20);
     } else if (matchResult === "DRAW") {
-      setRating(v => v + 5);
+      setRating((v) => v + 5);
     } else {
-      setRating(v => Math.max(0, v - 10));
+      setRating((v) => Math.max(0, v - 10));
     }
 
     const record = {
       id: `CV-${Date.now()}`,
       problem: problem.title,
       opponent: opponent?.name || "Opponent",
-      result: matchResult === "WIN" ? "Win" :
-        matchResult === "DRAW" ? "Draw" : "Loss",
-      rating: matchResult === "WIN" ? "+20" :
-        matchResult === "DRAW" ? "+5" : "-10",
-      date: new Date().toLocaleString()
+      result:
+        matchResult === "WIN"
+          ? "Win"
+          : matchResult === "DRAW"
+            ? "Draw"
+            : "Loss",
+      rating:
+        matchResult === "WIN" ? "+20" : matchResult === "DRAW" ? "+5" : "-10",
+      date: new Date().toLocaleString(),
     };
 
-    setHistory(prev => [record, ...prev]);
+    setHistory((prev) => [record, ...prev]);
 
-    if (p > 0) setSolved(v => v + 1);
+    if (p > 0) setSolved((v) => v + 1);
 
-    setLeaderboard(prev => {
+    setLeaderboard((prev) => {
       const updated = [...prev];
       updated[0] = {
         ...updated[0],
-        rating: updated[0].rating + (matchResult === "LOSS" ? 10 : 0)
+        rating: updated[0].rating + (matchResult === "LOSS" ? 10 : 0),
       };
       return updated;
     });
 
-    notify(matchResult === "WIN"
-      ? "Victory! You won the battle."
-      : matchResult === "DRAW"
-        ? "The match ended in a draw."
-        : "Match completed. Better luck next time.");
+    notify(
+      matchResult === "WIN"
+        ? "Victory! You won the battle."
+        : matchResult === "DRAW"
+          ? "The match ended in a draw."
+          : "Match completed. Better luck next time.",
+    );
   };
 
   /* ==========================================
@@ -234,7 +292,7 @@ function App() {
       { name: "Alex Morgan", initials: "AM", rating: 1542 },
       { name: "Jordan Lee", initials: "JL", rating: 1610 },
       { name: "Sam Carter", initials: "SC", rating: 1488 },
-      { name: "Taylor Reed", initials: "TR", rating: 1576 }
+      { name: "Taylor Reed", initials: "TR", rating: 1576 },
     ];
 
     const selected =
@@ -248,7 +306,7 @@ function App() {
       { delay: 12000, points: 20, status: "Writing code" },
       { delay: 28000, points: 25, status: "Running tests" },
       { delay: 48000, points: 35, status: "Submitting solution" },
-      { delay: 75000, points: 20, status: "Improving solution" }
+      { delay: 75000, points: 20, status: "Improving solution" },
     ];
 
     let index = 0;
@@ -267,13 +325,16 @@ function App() {
         opponentPointsRef.current += earned;
         setOpponentScore(opponentPointsRef.current);
 
-        setSubmissions(prev => [{
-          id: `OP-${Date.now()}`,
-          player: "opponent",
-          language: "Python",
-          status: "ACCEPTED",
-          points_awarded: earned
-        }, ...prev]);
+        setSubmissions((prev) => [
+          {
+            id: `OP-${Date.now()}`,
+            player: "opponent",
+            language: "Python",
+            status: "ACCEPTED",
+            points_awarded: earned,
+          },
+          ...prev,
+        ]);
 
         setOpponentStatus("Working");
 
@@ -352,7 +413,7 @@ function App() {
     if (battle !== "active") return;
 
     const timer = setInterval(() => {
-      setSeconds(current => {
+      setSeconds((current) => {
         if (current <= 1) {
           clearInterval(timer);
           setTimeout(finishMatch, 0);
@@ -380,7 +441,7 @@ function App() {
         passed: 0,
         total: 5,
         status: "EMPTY",
-        message: "No complete solution detected."
+        message: "No complete solution detected.",
       };
     }
 
@@ -407,9 +468,10 @@ function App() {
       passed,
       total: 5,
       status: passed >= 4 ? "ACCEPTED" : "PARTIAL",
-      message: passed >= 4
-        ? "Demo evaluation completed."
-        : "Some demo checks were not satisfied."
+      message:
+        passed >= 4
+          ? "Demo evaluation completed."
+          : "Some demo checks were not satisfied.",
     };
   };
 
@@ -428,10 +490,10 @@ function App() {
 
       setOutput(
         `DEMO TEST RESULTS\n\n` +
-        `Passed: ${evaluation.passed}/${evaluation.total}\n` +
-        `Failed: ${evaluation.total - evaluation.passed}/${evaluation.total}\n\n` +
-        `${evaluation.message}\n\n` +
-        `Note: This is a frontend simulation, not actual code execution.`
+          `Passed: ${evaluation.passed}/${evaluation.total}\n` +
+          `Failed: ${evaluation.total - evaluation.passed}/${evaluation.total}\n\n` +
+          `${evaluation.message}\n\n` +
+          `Note: This is a frontend simulation, not actual code execution.`,
       );
     }, 700);
   };
@@ -455,7 +517,7 @@ function App() {
 
       const evaluation = evaluateCode(code);
       const earned = Math.round(
-        (evaluation.passed / evaluation.total) * problem.points
+        (evaluation.passed / evaluation.total) * problem.points,
       );
 
       playerPointsRef.current += earned;
@@ -464,20 +526,23 @@ function App() {
 
       setPlayerStatus(evaluation.status);
 
-      setSubmissions(prev => [{
-        id: `SUB-${Date.now()}`,
-        player: "you",
-        language,
-        status: evaluation.status,
-        points_awarded: earned
-      }, ...prev]);
+      setSubmissions((prev) => [
+        {
+          id: `SUB-${Date.now()}`,
+          player: "you",
+          language,
+          status: evaluation.status,
+          points_awarded: earned,
+        },
+        ...prev,
+      ]);
 
       setOutput(
         `SUBMISSION EVALUATION\n\n` +
-        `Status: ${evaluation.status}\n` +
-        `Passed checks: ${evaluation.passed}/${evaluation.total}\n` +
-        `Points earned: ${earned}\n\n` +
-        `This is a simulated frontend evaluation.`
+          `Status: ${evaluation.status}\n` +
+          `Passed checks: ${evaluation.passed}/${evaluation.total}\n` +
+          `Points earned: ${earned}\n\n` +
+          `This is a simulated frontend evaluation.`,
       );
 
       notify(`Submission evaluated. ${earned} points awarded.`);
@@ -509,25 +574,27 @@ function App() {
     ["Battle Arena", Swords],
     ["Problems", BookOpen],
     ["Leaderboard", Trophy],
-    ["Match History", History]
+    ["Match History", History],
   ];
 
-  const filteredProblems = problems.filter(p =>
+  const filteredProblems = problems.filter((p) =>
     `${p.title} ${p.topic} ${p.difficulty}`
       .toLowerCase()
-      .includes(search.toLowerCase())
+      .includes(search.toLowerCase()),
   );
 
   return (
     <div className="app-shell">
-
       {/* SIDEBAR */}
 
       <aside className={`sidebar ${mobileNav ? "open" : ""}`}>
-
         <div className="brand">
-          <div className="brand-mark"><Braces size={20} /></div>
-          <span>code<span className="brand-light">versus</span></span>
+          <div className="brand-mark">
+            <Braces size={20} />
+          </div>
+          <span>
+            code<span className="brand-light">versus</span>
+          </span>
           <button className="mobile-close" onClick={() => setMobileNav(false)}>
             <X size={18} />
           </button>
@@ -555,7 +622,6 @@ function App() {
         </nav>
 
         <div className="sidebar-bottom">
-
           <div className="season-card">
             <div className="season-top">
               <span>SEASON 04</span>
@@ -563,7 +629,9 @@ function App() {
             </div>
             <strong>Code Rush</strong>
             <p>Climb the ranks. Own the arena.</p>
-            <div className="season-progress"><span /></div>
+            <div className="season-progress">
+              <span />
+            </div>
             <small>{rating.toLocaleString()} ELO</small>
           </div>
 
@@ -582,7 +650,6 @@ function App() {
               <Settings size={16} />
             </button>
           </div>
-
         </div>
       </aside>
 
@@ -593,9 +660,7 @@ function App() {
       {/* MAIN */}
 
       <main className="main-area">
-
         <header className="topbar">
-
           <div className="top-left">
             <button className="menu-button" onClick={() => setMobileNav(true)}>
               <Menu size={20} />
@@ -608,26 +673,31 @@ function App() {
           <div className="top-actions">
             <div className="status-pill">
               <span />
-              {battle === "active" ? "Match in progress" : "Systems operational"}
+              {battle === "active"
+                ? "Match in progress"
+                : "Systems operational"}
             </div>
-            <button className="icon-button" onClick={() => notify("No new notifications.")}>
+            <button
+              className="icon-button"
+              onClick={() => notify("No new notifications.")}
+            >
               <Bell size={18} />
             </button>
-            <button className="top-avatar" onClick={() => setShowSettings(true)}>
+            <button
+              className="top-avatar"
+              onClick={() => setShowSettings(true)}
+            >
               YO
             </button>
           </div>
-
         </header>
 
         <div className="content">
-
           {/* OVERVIEW */}
 
           {page === "Overview" && (
             <>
               <div className="page-heading">
-
                 <div>
                   <div className="eyebrow">COMPETITIVE CODING WORKSPACE</div>
                   <h1>Good evening, {profile.split(" ")[0]}.</h1>
@@ -637,18 +707,19 @@ function App() {
                 <button className="primary-button" onClick={startMatch}>
                   <Swords size={17} /> Find a match <ArrowRight size={16} />
                 </button>
-
               </div>
 
               <div className="hero-panel">
-
                 <div className="hero-copy">
-
                   <div className="hero-kicker">
                     <span className="pulse" /> THE ARENA IS OPEN
                   </div>
 
-                  <h2>Think fast.<br /><em>Code faster.</em></h2>
+                  <h2>
+                    Think fast.
+                    <br />
+                    <em>Code faster.</em>
+                  </h2>
 
                   <p>One problem. One opponent. Fifteen minutes to prove it.</p>
 
@@ -657,10 +728,13 @@ function App() {
                   </button>
 
                   <div className="hero-foot">
-                    <span><Users size={14} /> 1v1 competition</span>
-                    <span><ShieldCheck size={14} /> Equal conditions</span>
+                    <span>
+                      <Users size={14} /> 1v1 competition
+                    </span>
+                    <span>
+                      <ShieldCheck size={14} /> Equal conditions
+                    </span>
                   </div>
-
                 </div>
 
                 <div className="hero-visual">
@@ -674,7 +748,10 @@ function App() {
                       <small>{rating.toLocaleString()} ELO</small>
                     </div>
 
-                    <div className="versus-mid"><span>VS</span><i /></div>
+                    <div className="versus-mid">
+                      <span>VS</span>
+                      <i />
+                    </div>
 
                     <div className="versus-player">
                       <div className="avatar large opponent">?</div>
@@ -702,21 +779,43 @@ function App() {
               </div>
 
               <div className="stats-grid">
-                <Stat icon={Gauge} label="Current rating" value={rating.toLocaleString()} change="Competitive rating" />
-                <Stat icon={Trophy} label="Matches won" value={wins} change="Completed wins" />
-                <Stat icon={Braces} label="Problems solved" value={solved} change="Submitted challenges" />
-                <Stat icon={Activity} label="Win rate" value={`${history.length ? Math.round((wins / history.length) * 100) : 0}%`} change="Based on completed matches" />
+                <Stat
+                  icon={Gauge}
+                  label="Current rating"
+                  value={rating.toLocaleString()}
+                  change="Competitive rating"
+                />
+                <Stat
+                  icon={Trophy}
+                  label="Matches won"
+                  value={wins}
+                  change="Completed wins"
+                />
+                <Stat
+                  icon={Braces}
+                  label="Problems solved"
+                  value={solved}
+                  change="Submitted challenges"
+                />
+                <Stat
+                  icon={Activity}
+                  label="Win rate"
+                  value={`${history.length ? Math.round((wins / history.length) * 100) : 0}%`}
+                  change="Based on completed matches"
+                />
               </div>
 
               <div className="lower-grid">
-
                 <section className="panel activity-panel">
                   <div className="panel-heading">
                     <div>
                       <h3>Recent matches</h3>
                       <p>Your latest battles.</p>
                     </div>
-                    <button className="text-button" onClick={() => setPage("Match History")}>
+                    <button
+                      className="text-button"
+                      onClick={() => setPage("Match History")}
+                    >
                       View all <ArrowRight size={14} />
                     </button>
                   </div>
@@ -726,21 +825,33 @@ function App() {
                       <History size={22} />
                       <p>No completed matches yet.</p>
                     </div>
-                  ) : history.slice(0, 4).map(item => (
-                    <div className="match-row" key={item.id}>
-                      <div className={`result-icon ${item.result === "Win" ? "won" : "lost"}`}>
-                        {item.result === "Win" ? <Check size={15} /> : <X size={15} />}
+                  ) : (
+                    history.slice(0, 4).map((item) => (
+                      <div className="match-row" key={item.id}>
+                        <div
+                          className={`result-icon ${item.result === "Win" ? "won" : "lost"}`}
+                        >
+                          {item.result === "Win" ? (
+                            <Check size={15} />
+                          ) : (
+                            <X size={15} />
+                          )}
+                        </div>
+                        <div className="match-main">
+                          <strong>{item.problem}</strong>
+                          <small>
+                            vs {item.opponent} · {item.date}
+                          </small>
+                        </div>
+                        <span
+                          className={`result-label ${item.result === "Win" ? "green" : "red"}`}
+                        >
+                          {item.result}
+                        </span>
+                        <b>{item.rating}</b>
                       </div>
-                      <div className="match-main">
-                        <strong>{item.problem}</strong>
-                        <small>vs {item.opponent} · {item.date}</small>
-                      </div>
-                      <span className={`result-label ${item.result === "Win" ? "green" : "red"}`}>
-                        {item.result}
-                      </span>
-                      <b>{item.rating}</b>
-                    </div>
-                  ))}
+                    ))
+                  )}
                 </section>
 
                 <section className="panel leaderboard-panel">
@@ -749,14 +860,19 @@ function App() {
                       <h3>Top competitors</h3>
                       <p>Sample leaderboard.</p>
                     </div>
-                    <button className="text-button" onClick={() => setPage("Leaderboard")}>
+                    <button
+                      className="text-button"
+                      onClick={() => setPage("Leaderboard")}
+                    >
                       Full board <ArrowRight size={14} />
                     </button>
                   </div>
 
                   {leaderboard.map((item, index) => (
                     <div className="rank-row" key={item.name}>
-                      <span className="rank-number">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="rank-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
                       <div className="avatar small-avatar">{item.initials}</div>
                       <div className="rank-person">
                         <strong>{item.name}</strong>
@@ -766,7 +882,6 @@ function App() {
                     </div>
                   ))}
                 </section>
-
               </div>
             </>
           )}
@@ -788,16 +903,20 @@ function App() {
                     <span>{formatTime(seconds)}</span>
                     <small>REMAINING</small>
                   </div>
-                ) : battle !== "queue" && (
-                  <button className="primary-button" onClick={startMatch}>
-                    <Swords size={17} /> Find opponent
-                  </button>
+                ) : (
+                  battle !== "queue" && (
+                    <button className="primary-button" onClick={startMatch}>
+                      <Swords size={17} /> Find opponent
+                    </button>
+                  )
                 )}
               </div>
 
               {battle === "idle" && (
                 <div className="empty-arena">
-                  <div className="empty-symbol"><Swords size={30} /></div>
+                  <div className="empty-symbol">
+                    <Swords size={30} />
+                  </div>
                   <div className="eyebrow">READY WHEN YOU ARE</div>
                   <h2>Your next rival is out there.</h2>
                   <p>
@@ -808,9 +927,15 @@ function App() {
                     <Zap size={17} /> Find a match <ArrowRight size={16} />
                   </button>
                   <div className="arena-facts">
-                    <span><Users size={15} /> Two players</span>
-                    <span><Clock3 size={15} /> 15 minute rounds</span>
-                    <span><ShieldCheck size={15} /> Equal conditions</span>
+                    <span>
+                      <Users size={15} /> Two players
+                    </span>
+                    <span>
+                      <Clock3 size={15} /> 15 minute rounds
+                    </span>
+                    <span>
+                      <ShieldCheck size={15} /> Equal conditions
+                    </span>
                   </div>
                 </div>
               )}
@@ -821,7 +946,9 @@ function App() {
                   <div className="eyebrow">MATCHMAKING</div>
                   <h2>Finding your opponent</h2>
                   <p>Pairing you with another competitor...</p>
-                  <div className="queue-progress"><span /></div>
+                  <div className="queue-progress">
+                    <span />
+                  </div>
                   <small>Frontend matchmaking simulation</small>
                   <button className="outline-button" onClick={cancelMatch}>
                     Cancel matchmaking <X size={14} />
@@ -832,14 +959,16 @@ function App() {
               {(battle === "active" || battle === "finished") && (
                 <>
                   <div className="panel match-scoreboard">
-
                     <div className="score-player">
                       <div className="avatar">YO</div>
                       <div>
                         <strong>You</strong>
                         <small>{playerStatus}</small>
                       </div>
-                      <b>{playerScore}<small> PTS</small></b>
+                      <b>
+                        {playerScore}
+                        <small> PTS</small>
+                      </b>
                     </div>
 
                     <div className="score-versus">VS</div>
@@ -852,9 +981,11 @@ function App() {
                         <strong>{opponent?.name || "Opponent"}</strong>
                         <small>{opponentStatus}</small>
                       </div>
-                      <b>{opponentScore}<small> PTS</small></b>
+                      <b>
+                        {opponentScore}
+                        <small> PTS</small>
+                      </b>
                     </div>
-
                   </div>
 
                   {battle === "finished" && (
@@ -862,10 +993,15 @@ function App() {
                       <div>
                         <Trophy size={19} />
                         <strong>
-                          {result === "WIN" ? "You won the battle!" :
-                            result === "DRAW" ? "It's a draw!" : "Battle completed"}
+                          {result === "WIN"
+                            ? "You won the battle!"
+                            : result === "DRAW"
+                              ? "It's a draw!"
+                              : "Battle completed"}
                         </strong>
-                        <span>Final score: {playerScore} — {opponentScore}</span>
+                        <span>
+                          Final score: {playerScore} — {opponentScore}
+                        </span>
                       </div>
                       <button className="outline-button" onClick={startMatch}>
                         Find another match <ArrowRight size={14} />
@@ -874,15 +1010,20 @@ function App() {
                   )}
 
                   <div className="arena-grid">
-
                     {/* PROBLEM */}
 
                     <section className="problem-pane">
                       <div className="pane-tabs">
-                        <button className={tab === "Description" ? "active" : ""} onClick={() => setTab("Description")}>
+                        <button
+                          className={tab === "Description" ? "active" : ""}
+                          onClick={() => setTab("Description")}
+                        >
                           Description
                         </button>
-                        <button className={tab === "Submissions" ? "active" : ""} onClick={() => setTab("Submissions")}>
+                        <button
+                          className={tab === "Submissions" ? "active" : ""}
+                          onClick={() => setTab("Submissions")}
+                        >
                           Submissions ({submissions.length})
                         </button>
                       </div>
@@ -890,7 +1031,11 @@ function App() {
                       {tab === "Description" ? (
                         <div className="problem-content">
                           <div className="problem-meta">
-                            <span className={`difficulty ${problem.difficulty.toLowerCase()}`}>{problem.difficulty}</span>
+                            <span
+                              className={`difficulty ${problem.difficulty.toLowerCase()}`}
+                            >
+                              {problem.difficulty}
+                            </span>
                             <span>{problem.id}</span>
                             <span>{problem.points} points</span>
                           </div>
@@ -903,7 +1048,10 @@ function App() {
                           {problem.examples.map((example, index) => (
                             <div className="example" key={index}>
                               <b>Example {index + 1}</b>
-                              <pre>Input: {example[0]}{"\n"}Output: {example[1]}</pre>
+                              <pre>
+                                Input: {example[0]}
+                                {"\n"}Output: {example[1]}
+                              </pre>
                             </div>
                           ))}
 
@@ -918,7 +1066,8 @@ function App() {
 
                           <div className="cv-no-solution">
                             <ShieldCheck size={16} />
-                            No solution or implementation hints provided. Solve independently.
+                            No solution or implementation hints provided. Solve
+                            independently.
                           </div>
                         </div>
                       ) : (
@@ -928,18 +1077,32 @@ function App() {
                               <Code2 size={22} />
                               <p>No submissions yet.</p>
                             </div>
-                          ) : submissions.map((item, index) => (
-                            <div className="match-row" key={item.id}>
-                              <div className={`result-icon ${item.status === "ACCEPTED" ? "won" : "lost"}`}>
-                                {item.status === "ACCEPTED" ? <Check size={15} /> : <X size={15} />}
+                          ) : (
+                            submissions.map((item, index) => (
+                              <div className="match-row" key={item.id}>
+                                <div
+                                  className={`result-icon ${item.status === "ACCEPTED" ? "won" : "lost"}`}
+                                >
+                                  {item.status === "ACCEPTED" ? (
+                                    <Check size={15} />
+                                  ) : (
+                                    <X size={15} />
+                                  )}
+                                </div>
+                                <div className="match-main">
+                                  <strong>
+                                    {item.player === "you"
+                                      ? "Your submission"
+                                      : "Opponent submission"}
+                                  </strong>
+                                  <small>
+                                    {item.language} · {item.status}
+                                  </small>
+                                </div>
+                                <b>{item.points_awarded} pts</b>
                               </div>
-                              <div className="match-main">
-                                <strong>{item.player === "you" ? "Your submission" : "Opponent submission"}</strong>
-                                <small>{item.language} · {item.status}</small>
-                              </div>
-                              <b>{item.points_awarded} pts</b>
-                            </div>
-                          ))}
+                            ))
+                          )}
                         </div>
                       )}
                     </section>
@@ -947,18 +1110,22 @@ function App() {
                     {/* EDITOR */}
 
                     <section className="editor-pane">
-
                       <div className="editor-toolbar">
                         <div className="editor-title">
                           <span className="editor-dot" />
                           <strong>
-                            solution.{language === "python" ? "py" : language === "cpp" ? "cpp" : "js"}
+                            solution.
+                            {language === "python"
+                              ? "py"
+                              : language === "cpp"
+                                ? "cpp"
+                                : "js"}
                           </strong>
                         </div>
 
                         <select
                           value={language}
-                          onChange={e => {
+                          onChange={(e) => {
                             setLanguage(e.target.value);
                             setCode(starter(problem, e.target.value));
                           }}
@@ -969,7 +1136,11 @@ function App() {
                           <option value="cpp">C++</option>
                         </select>
 
-                        <button className="icon-button" title="Reset code" onClick={resetCode}>
+                        <button
+                          className="icon-button"
+                          title="Reset code"
+                          onClick={resetCode}
+                        >
                           <RotateCcw size={15} />
                         </button>
                       </div>
@@ -980,7 +1151,7 @@ function App() {
                           theme="vs-dark"
                           language={language === "cpp" ? "cpp" : language}
                           value={code}
-                          onChange={value => setCode(value || "")}
+                          onChange={(value) => setCode(value || "")}
                           options={{
                             readOnly: battle === "finished",
                             fontSize: 14,
@@ -991,7 +1162,7 @@ function App() {
                             padding: { top: 18 },
                             lineNumbers: "on",
                             wordWrap: "on",
-                            tabSize: 2
+                            tabSize: 2,
                           }}
                         />
                       </div>
@@ -1005,23 +1176,36 @@ function App() {
                       </div>
 
                       <div className="editor-actions">
-                        <span className="autosave"><span /> Local editor</span>
+                        <span className="autosave">
+                          <span /> Local editor
+                        </span>
                         <div>
-                          <button className="run-button" onClick={runCode} disabled={battle !== "active"}>
+                          <button
+                            className="run-button"
+                            onClick={runCode}
+                            disabled={battle !== "active"}
+                          >
                             <Play size={14} /> Run
                           </button>
-                          <button className="submit-button" onClick={submitCode} disabled={battle !== "active" || playerStatus === "Evaluating..."}>
+                          <button
+                            className="submit-button"
+                            onClick={submitCode}
+                            disabled={
+                              battle !== "active" ||
+                              playerStatus === "Evaluating..."
+                            }
+                          >
                             Submit solution <ArrowUpRight size={15} />
                           </button>
                         </div>
                       </div>
-
                     </section>
                   </div>
 
                   <div className="judge-disclaimer">
                     <Activity size={14} />
-                    Demo mode: opponent activity and evaluation are simulated locally. No actual code execution takes place.
+                    Demo mode: opponent activity and evaluation are simulated
+                    locally. No actual code execution takes place.
                   </div>
                 </>
               )}
@@ -1046,28 +1230,39 @@ function App() {
                   <input
                     placeholder="Search problems or topics..."
                     value={search}
-                    onChange={e => setSearch(e.target.value)}
+                    onChange={(e) => setSearch(e.target.value)}
                   />
                 </div>
-                <span className="filter-count">{filteredProblems.length} problems</span>
+                <span className="filter-count">
+                  {filteredProblems.length} problems
+                </span>
               </div>
 
               <div className="problem-table">
-                {filteredProblems.map(item => (
+                {filteredProblems.map((item) => (
                   <div className="problem-row" key={item.id}>
                     <div className="problem-id">{item.id}</div>
                     <div className="problem-name">
                       <strong>{item.title}</strong>
                       <small>{item.topic}</small>
                     </div>
-                    <span className={`difficulty ${item.difficulty.toLowerCase()}`}>{item.difficulty}</span>
+                    <span
+                      className={`difficulty ${item.difficulty.toLowerCase()}`}
+                    >
+                      {item.difficulty}
+                    </span>
                     <b className="points">{item.points} pts</b>
-                    <button className="outline-button" onClick={() => {
-                      setProblem(item);
-                      setCode(starter(item, language));
-                      setPage("Battle Arena");
-                      notify("Problem selected. Find a match to start competing.");
-                    }}>
+                    <button
+                      className="outline-button"
+                      onClick={() => {
+                        setProblem(item);
+                        setCode(starter(item, language));
+                        setPage("Battle Arena");
+                        notify(
+                          "Problem selected. Find a match to start competing.",
+                        );
+                      }}
+                    >
                       Select <ArrowRight size={14} />
                     </button>
                   </div>
@@ -1125,7 +1320,9 @@ function App() {
                   <h1>Match history</h1>
                   <p>Review your completed coding battles.</p>
                 </div>
-                <div className="solved-chip"><History size={15} /> {history.length} matches</div>
+                <div className="solved-chip">
+                  <History size={15} /> {history.length} matches
+                </div>
               </div>
 
               <section className="panel history-panel">
@@ -1141,36 +1338,48 @@ function App() {
                     <History size={22} />
                     <p>Your completed matches will appear here.</p>
                   </div>
-                ) : history.map(item => (
-                  <div className="history-row" key={item.id}>
-                    <div className="history-problem">
-                      <div className={`result-icon ${item.result === "Win" ? "won" : "lost"}`}>
-                        {item.result === "Win" ? <Check size={15} /> : <X size={15} />}
+                ) : (
+                  history.map((item) => (
+                    <div className="history-row" key={item.id}>
+                      <div className="history-problem">
+                        <div
+                          className={`result-icon ${item.result === "Win" ? "won" : "lost"}`}
+                        >
+                          {item.result === "Win" ? (
+                            <Check size={15} />
+                          ) : (
+                            <X size={15} />
+                          )}
+                        </div>
+                        <div>
+                          <strong>{item.problem}</strong>
+                          <small>
+                            {item.id} · vs {item.opponent}
+                          </small>
+                        </div>
                       </div>
-                      <div>
-                        <strong>{item.problem}</strong>
-                        <small>{item.id} · vs {item.opponent}</small>
-                      </div>
+                      <span>{item.date}</span>
+                      <span
+                        className={`result-label ${item.result === "Win" ? "green" : "red"}`}
+                      >
+                        {item.result}
+                      </span>
+                      <b>{item.rating}</b>
                     </div>
-                    <span>{item.date}</span>
-                    <span className={`result-label ${item.result === "Win" ? "green" : "red"}`}>
-                      {item.result}
-                    </span>
-                    <b>{item.rating}</b>
-                  </div>
-                ))}
+                  ))
+                )}
               </section>
             </>
           )}
-
         </div>
 
         <footer className="footer">
-          <span>© 2026 CodeVersus</span>
-          <span>Built for competitive problem solving.</span>
-          <span className="demo-label"><i /> FRONTEND DEMO MODE</span>
-        </footer>
+          <span className="footer-left">
+            <strong>CodeVersus</strong> · Think fast. Code faster.
+          </span>
 
+          <span className="footer-right">© Paresh R. All rights reserved.</span>
+        </footer>
       </main>
 
       {/* NOTIFICATION */}
@@ -1179,7 +1388,9 @@ function App() {
         <div className="toast">
           <span className="toast-dot" />
           {notice}
-          <button onClick={() => setNotice("")}><X size={14} /></button>
+          <button onClick={() => setNotice("")}>
+            <X size={14} />
+          </button>
         </div>
       )}
 
@@ -1187,13 +1398,16 @@ function App() {
 
       {showSettings && (
         <div className="modal-backdrop" onClick={() => setShowSettings(false)}>
-          <div className="profile-modal" onClick={e => e.stopPropagation()}>
+          <div className="profile-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-head">
               <div>
                 <div className="eyebrow">PLAYER SETTINGS</div>
                 <h3>Your profile</h3>
               </div>
-              <button className="icon-button" onClick={() => setShowSettings(false)}>
+              <button
+                className="icon-button"
+                onClick={() => setShowSettings(false)}
+              >
                 <X size={18} />
               </button>
             </div>
@@ -1203,21 +1417,25 @@ function App() {
               className="profile-input"
               value={profile}
               maxLength={24}
-              onChange={e => setProfile(e.target.value)}
+              onChange={(e) => setProfile(e.target.value)}
             />
 
-            <p className="modal-note">Your display name appears in the competition workspace.</p>
+            <p className="modal-note">
+              Your display name appears in the competition workspace.
+            </p>
 
-            <button className="primary-button full" onClick={() => {
-              setShowSettings(false);
-              notify("Profile updated.");
-            }}>
+            <button
+              className="primary-button full"
+              onClick={() => {
+                setShowSettings(false);
+                notify("Profile updated.");
+              }}
+            >
               Save changes <Check size={16} />
             </button>
           </div>
         </div>
       )}
-
     </div>
   );
 }
@@ -1231,7 +1449,9 @@ function Stat({ icon: Icon, label, value, change }) {
     <div className="stat-card">
       <div className="stat-top">
         <span>{label}</span>
-        <div className="stat-icon"><Icon size={17} /></div>
+        <div className="stat-icon">
+          <Icon size={17} />
+        </div>
       </div>
       <div className="stat-value">{value}</div>
       <div className="stat-change">{change}</div>

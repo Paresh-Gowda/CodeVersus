@@ -1,6 +1,6 @@
 # ⚔️ CodeVersus 
 
-## Live Demo
+## 🔗 Live Demo
 [View Project](https://codeversus-project.vercel.app/)
 
 CodeVersus is a competitive programming platform designed to bring real-time one-versus-one coding battles into a single environment. It allows students to compete against opponents by solving the same programming challenges within a fixed time limit. The platform features a modern dark interface, a competitive dashboard, and a focused coding environment designed to deliver an engaging programming experience.
